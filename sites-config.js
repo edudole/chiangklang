@@ -90,7 +90,7 @@
       SITE_TYPE: "DISTRICT",
       SEO_TITLE: "เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง",
       SEO_DESCRIPTION: "เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzGkR0EyDajgw7ri8Vj1T6Ok_kU5QttbgC6Mu0p3STsFRJE4eJLP9lyKL6LKobm2drc/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyZTdRWhQNe-9S2zWwnPl2F5JhHEm_B_oRQari-XJTt41x9IlEA5wPqB1VUD-aGgl8e/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzKgO3iApoVYZURj-9kUja-0sxDMnyh-spWJfX8TxbGxwdHG1FCqgeJgDBSXkGRzaIB/exec",
       CACHE_PREFIX: "LP360:DISTRICT:CHIANGKLANG-DISTRICT:",
     }),
