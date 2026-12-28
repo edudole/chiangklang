@@ -1,3 +1,5 @@
+/* Wait for /exec in sites-config.js. */
+if (window.APP_CONFIG?.API_URL) {
 
 (() => {
   'use strict';
@@ -475,7 +477,7 @@ function renderActivities(list) {
         <img
           src="${escapeHtml(a.image1 || 'https://placehold.co/600x400?text=Activity')}"
           alt="${escapeHtml(a.title || 'กิจกรรม')}"
-          class="learning-card-image"
+          class="learning-card-image" loading="lazy" decoding="async"
           role="button"
           tabindex="0"
           title="คลิกเพื่อดูรายละเอียด"
@@ -978,3 +980,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadActivities();
 });
 })();
+
+}

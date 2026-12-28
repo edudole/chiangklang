@@ -1,3 +1,5 @@
+/* Wait for /exec in sites-config.js. */
+if (window.APP_CONFIG?.API_URL) {
 (() => {
   'use strict';
 
@@ -8,7 +10,7 @@
   // - deduplicate requests
   // - limit parallel Apps Script reads to avoid cold-start congestion
   // - retry transient read failures until the connection succeeds
-  const HOMEFAST_CACHE_KEY = 'homefast-v13-first-image-20260917';
+  const HOMEFAST_CACHE_KEY = 'homefast-v17:' + encodeURIComponent(API_URL);
   const HOMEFAST_TTL = 5 * 60 * 1000;
   const HOMEFAST_STALE_TTL = 24 * 60 * 60 * 1000;
   const NETWORK_TIMEOUT = 45 * 1000;
@@ -63,9 +65,10 @@
     const root = payload && payload.data && typeof payload.data === 'object' ? payload.data : payload;
     if (!root || typeof root !== 'object') return payload;
 
+
     if (root.images) {
       root.images.brandIcon = fastImageUrl(root.images.brandIcon, 320);
-      root.images.heroImage = fastImageUrl(root.images.heroImage, 1800);
+      root.images.heroImage = fastImageUrl(root.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
       if (Array.isArray(root.images.settingMenus)) {
         root.images.settingMenus.forEach(item => { if (item) item.icon = fastImageUrl(item.icon, 320); });
       }
@@ -178,6 +181,7 @@
   }
 
   async function networkJson(url, options = {}) {
+    if (!API_URL) throw new Error('LP360: MAIN_EXEC_URL is empty for ' + window.APP_CONFIG.SITE_KEY);
     const forever = options.forever !== false;
     let attempt = 0;
     while (true) {
@@ -241,15 +245,36 @@
 
   function getHomeFast() {
     if (homeFastPromise) return homeFastPromise;
+    if (window.LP360_V4) {
+      // Network refresh begins in the head. Use an existing public cache only if it is slow/fails.
+      const live = window.__SITE_HOMEFAST_PREFETCH || networkJson(API_URL + '?mode=homefast&fresh=1&_ts='+Date.now(), {forever:false});
+      const cached = readCache(HOMEFAST_CACHE_KEY, 2*60*1000);
+      const staleOnError = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_STALE_TTL);
+      const request = Promise.resolve(live).then(result=>{
+        if (!result || result.success === false) throw new Error('โหลดข้อมูลไม่สำเร็จ');
+        const optimized=optimizeHomeFastPayload(result);
+        writeCache(HOMEFAST_CACHE_KEY,optimized);
+        return optimized;
+      });
+      const display = cached
+        ? Promise.race([request,sleep(1200).then(()=>optimizeHomeFastPayload(cached.data))])
+          .catch(()=>optimizeHomeFastPayload(cached.data))
+        : request.catch(error=>{if(staleOnError)return optimizeHomeFastPayload(staleOnError.data);throw error;});
+      homeFastPromise=display.catch(error=>{homeFastPromise=null;throw error;});
+      // Subsequent section reads can see the network's newer value once it arrives.
+      const initialPromise=homeFastPromise;
+      request.then(value=>{if(homeFastPromise===initialPromise)homeFastPromise=Promise.resolve(value);}).catch(()=>{});
+      return homeFastPromise;
+    }
 
     const fresh = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_TTL);
-    if (fresh) {
+    if (fresh && !window.LP360_PUBLIC_HOME) {
       homeFastPromise = Promise.resolve(optimizeHomeFastPayload(fresh.data));
       return homeFastPromise;
     }
 
     const stale = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_STALE_TTL);
-    if (stale) {
+    if (stale && !window.LP360_PUBLIC_HOME) {
       homeFastPromise = Promise.resolve(optimizeHomeFastPayload(stale.data));
       refreshHomeFastInBackground();
       return homeFastPromise;
@@ -283,12 +308,20 @@
   }
 
   async function homePart(name) {
+    // Fresh header/logo/menu and text are independent from the cached full homepage.
+    if(window.LP360_V4?.getPart && (name==='images'||name==='about'||(window.LP360_V4.published?.()&&(name==='news'||name==='boss')))){
+      try {
+        const part=await window.LP360_V4.getPart(name);
+        if(part)return part;
+      } catch(error){ console.warn('header part fallback:',name,error); }
+    }
     try {
       const result = await getHomeFast();
       const data = result?.data || result || {};
       if (Object.prototype.hasOwnProperty.call(data, name)) return data[name];
     } catch (error) {
       console.warn('homefast fallback:', error);
+      // All modes retain their independent public endpoint fallback.
     }
 
     const fallbackModes = {
@@ -299,6 +332,7 @@
       boss: 'boss',
       setting: 'setting'
     };
+
     const mode = fallbackModes[name];
     if (!mode) return undefined;
 
@@ -340,16 +374,11 @@
       const runOnce = () => {
         if (started) return;
         started = true;
-        Promise.resolve().then(callback).catch(error => console.warn('lazy section:', error));
+        Promise.race([getHomeFast().catch(()=>null),sleep(3000)])
+          .then(callback).catch(error => console.warn('lazy section:', error));
       };
 
       if (!('IntersectionObserver' in window)) {
-        runOnce();
-        return;
-      }
-
-      const rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 700) {
         runOnce();
         return;
       }
@@ -374,12 +403,13 @@
     [window.sessionStorage, window.localStorage].forEach(storage => {
       try {
         Object.keys(storage).forEach(key => {
-          if (!key.startsWith('LP360:DISTRICT:SITE_FAST:')) return;
+          if (!key.startsWith(window.LP360_STORAGE_KEY ? window.LP360_STORAGE_KEY('LP360:DISTRICT:SITE_FAST:') : 'LP360:DISTRICT:SITE_FAST:')) return;
           if (!prefix || key.includes(prefix)) storage.removeItem(key);
         });
       } catch (_) {}
     });
     homeFastPromise = null;
+    if(!prefix || prefix.includes('homefast')) { window.__SITE_HOMEFAST_PREFETCH = null; window.LP360_V4?.invalidate(); }
   }
 
   window.SiteFast = {
@@ -396,3 +426,5 @@
 
   getHomeFast().catch(error => console.warn('homefast initial:', error));
 })();
+
+}

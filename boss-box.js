@@ -1,3 +1,5 @@
+/* Wait for /exec in sites-config.js. */
+if (window.APP_CONFIG?.API_URL) {
 (() => {
   'use strict';
 
@@ -121,6 +123,7 @@
   }
 
   async function loadBoss() {
+    if (window.LP360_PUBLIC_HOME?.boss) renderBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {
       let result;
 
@@ -138,7 +141,7 @@
       renderBossPopup(boss);
     } catch (error) {
       console.error('โหลดข้อมูลผู้บริหารไม่สำเร็จ:', error);
-      hideBossBox();
+      if (!window.LP360_PUBLIC_HOME?.boss) hideBossBox();
     }
   }
 
@@ -148,3 +151,5 @@
   });
 })();
 
+
+}

@@ -2,11 +2,21 @@
 
 <html lang="th">
 <head>
+  <script src="sites-config.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <script src="site-bootstrap.js?v=20261229-chiangklang-fast-v5.1"></script>
+
   <meta charset="UTF-8" />
   <script src="app-config.js?v=20260917-1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="เว็บไซต์ร้านหนังสือสไตล์ภาพประกอบ พร้อมใช้งานบน GitHub Pages" />
-  <title>สกร.ระดับอำเภอเชียงกลาง</title>
+  <meta name="description" content="เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง" data-lp360-config-seo="description" />
+  <meta property="og:title" content="เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง" data-lp360-config-og="1" />
+  <meta property="og:description" content="เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง" data-lp360-config-og="1" />
+  <meta property="og:type" content="website" data-lp360-config-og="1" />
+    <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/a503e5_6ad1ddf406274e8b942cd9ddc1112968~mv2.png" data-lp360-static-icon="1">
+  <link rel="shortcut icon" type="image/png" href="https://static.wixstatic.com/media/a503e5_6ad1ddf406274e8b942cd9ddc1112968~mv2.png" data-lp360-static-icon="1">
+  <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/a503e5_6ad1ddf406274e8b942cd9ddc1112968~mv2.png" data-lp360-static-icon="1">
+  <link rel="apple-touch-icon-precomposed" href="https://static.wixstatic.com/media/a503e5_6ad1ddf406274e8b942cd9ddc1112968~mv2.png" data-lp360-static-icon="1">
+  <title data-lp360-config-seo="title">เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -15,19 +25,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <style id="lp360-fast-v4-gate-style">
+  #lp360V4Skeleton{display:none}
+  html.lp360-v4-ui-pending body>.announcement,
+  html.lp360-v4-ui-pending body>.site-header,
+  html.lp360-v4-ui-pending body>main,
+  html.lp360-v4-ui-pending body>footer,
+  html.lp360-v4-top-pending .announcement,
+  html.lp360-v4-top-pending .site-header,
+  html.lp360-v4-top-pending #home {
+    opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  }
+  html.lp360-v4-top-pending #lp360V4Skeleton{
+    display:block!important;position:absolute;top:0;left:0;right:0;z-index:999;
+    background:#f7f8fa;color:#334155;box-sizing:border-box;padding:20px 5% 24px;
+    font:15px system-ui,sans-serif;min-height:300px;
+  }
+  #lp360V4Skeleton .lp360-v4-shell-nav{height:35px;max-width:65%;border-radius:9px;background:#dce1e7;margin:4px 0 18px}
+  #lp360V4Skeleton .lp360-v4-shell-hero{height:clamp(180px,26vw,380px);background:#e4e8ed;border-radius:16px}
+  #lp360V4Status{margin:12px 0 0;text-align:center}
+  #lp360V4Retry{display:block;margin:10px auto 0;padding:8px 18px;border:1px solid #cbd5e1;background:white;border-radius:8px;cursor:pointer}
+  #lp360V4Retry[hidden]{display:none!important}
+</style>
+<script type="application/json" id="lp360-public-home">null</script>
+<!-- LP360_V5_PREPAINT -->
+<script src="fast-v5.js?v=20261229-chiangklang-fast-v5.1"></script>
+
   <script>
-    // FIRST-LOAD FAST 2026-09-17
-    // 1) homecritical เริ่มพร้อม <head> เพื่อให้ Hero เริ่มดาวน์โหลดก่อน homefast ชุดใหญ่
-    // 2) preload Hero ล่าสุดจาก cache ทันทีในครั้งถัดไป
-    // 3) homefast เดิมยังทำงานต่อครบทุก section
+    // FAST V4: preload เฉพาะ Hero จากข้อมูลที่ตรวจสอบล่าสุดแล้ว
     (function () {
-      var NS = "LP360:DISTRICT:";
-      var API = window.APP_CONFIG.EXEC_URL;
-      var cacheKey = NS + 'SITE_FAST:homefast-v13-first-image-20260917';
-      var heroKey = NS + 'CRITICAL_IMAGE:hero-v1';
-      var maxAge = 24 * 60 * 60 * 1000;
-      var admin = false;
-      try { admin = Boolean(sessionStorage.getItem(NS + 'mysiteAdminToken')); } catch (_) {}
+      if (!window.APP_CONFIG.API_URL) return;
+
 
       function optimizedImage(url, width) {
         url = String(url || '').trim();
@@ -207,88 +236,19 @@
         if (window.LP360HeroProgress) window.LP360HeroProgress.imageReady(url);
       }
 
-      function startHero(url) {
-        if (!url) {
-          if (window.LP360HeroProgress) window.LP360HeroProgress.imageReady('');
-          return;
-        }
-        window.__SITE_HERO_FAST_URL = url;
-        showHeroProgress(url);
-        var img = new Image();
-        try { img.fetchPriority = 'high'; img.decoding = 'async'; } catch (_) {}
-        img.onload = function () {
-          var apply = function () {
-            var overlay = document.getElementById('websiteHeroOverlay');
-            if (!overlay) return;
-            if (window.__SITE_HERO_FAST_URL !== url) return;
-            overlay.style.backgroundImage = 'linear-gradient(90deg,rgba(5,28,44,.96) 0%,rgba(5,28,44,.79) 40%,rgba(5,28,44,.1) 78%),url("' + url.replace(/"/g, '%22') + '")';
-            overlay.style.backgroundSize = 'cover';
-            overlay.style.backgroundPosition = 'center';
-            overlay.style.backgroundRepeat = 'no-repeat';
-            overlay.classList.add('website-hero-ready');
-            finishHeroProgress(url);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
-          else apply();
-        };
-        img.onerror = function () {
-          var apply = function () {
-            var overlay = document.getElementById('websiteHeroOverlay');
-            if (!overlay) return;
-            overlay.classList.add('website-hero-ready');
-            finishHeroProgress(url);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
-          else apply();
-        };
-        img.src = url;
+      function showHero(payload) {
+        if (!payload || payload.success === false) return;
+        var data = payload.data || payload;
+        var hero = optimizedImage(data.images && data.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
+        if(hero) preloadImage(hero);
       }
-
-      var cachedHero = '';
-      try { cachedHero = localStorage.getItem(heroKey) || ''; } catch (_) {}
-      if (cachedHero) { preloadImage(cachedHero); startHero(cachedHero); }
-
-      // Critical request ใช้เฉพาะครั้งแรก/โหมดผู้ดูแล; ครั้งถัดไปใช้ Hero cache ทันที
-      window.__SITE_HOMECRITICAL_PREFETCH = (!cachedHero || admin) ? fetch(API + '?mode=homecritical', {
-        method: 'GET', cache: 'default', credentials: 'omit'
-      }).then(function (response) {
-        return response.ok ? response.json() : null;
-      }).then(function (result) {
-        var data = result && result.success !== false ? (result.data || result) : null;
-        if (!data) return result;
-        var hero = optimizedImage(data.heroImage, 1800);
-        if (hero) {
-          preloadImage(hero);
-          startHero(hero);
-          try { localStorage.setItem(heroKey, hero); } catch (_) {}
-        }
-        return result;
-      }).catch(function () { return null; }) : Promise.resolve(null);
-
-      function hasUsable(storage) {
-        if (!storage) return false;
-        try {
-          var saved = JSON.parse(storage.getItem(cacheKey) || 'null');
-          return Boolean(saved && saved.savedAt && (Date.now() - saved.savedAt <= maxAge));
-        } catch (_) { return false; }
-      }
-
-      if (!admin && (hasUsable(window.sessionStorage) || hasUsable(window.localStorage))) return;
-
-      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
-      window.__SITE_HOMEFAST_PREFETCH = fetch(API + '?mode=homefast',
-        { method: 'GET', cache: 'default', credentials: 'omit', signal: controller ? controller.signal : undefined }
-      ).then(function (response) {
-        return response.ok ? response.json() : null;
-      }).catch(function () {
-        return null;
-      }).finally(function () {
-        if (timer) clearTimeout(timer);
-      });
+      if(window.LP360_V4)window.LP360_V4.getPart('images')
+        .then(function(images){showHero({data:{images:images}});})
+        .catch(function(){window.LP360_V4.homePromise.then(showHero).catch(function(){});});
+      // The live renderer is the sole writer of the header background in FAST V4.
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
   #websiteHeroOverlay {
     opacity: 1;
@@ -360,7 +320,9 @@
       contain-intrinsic-size: 1px 620px;
     }
 </style>
-  <link rel="stylesheet" href="index-fast-core.css?v=20260915-announcement-click-visible-2">
+  <link rel="stylesheet" href="index-fast-core.css?v=20261020-news-blur-v1">
+  <link rel="stylesheet" href="user-box.css?v=20260921-section-layout-fix-v1">
+  <link rel="stylesheet" href="readbook-box.css?v=20260919-readbook-1">
   <link rel="stylesheet" href="button-section.css?v=20260904-buttonsection-preview-active-3">
   <style>
     #learningBaseModule.shopactivity-preview{padding:52px 0;background:linear-gradient(145deg,#f4f7fb,#fff 55%,#eff5ff)}
@@ -369,8 +331,10 @@
     #learningBaseModule .shopactivity-dot.active{width:27px;background:#2563eb}
     @media(max-width:620px){#learningBaseModule.shopactivity-preview{padding:38px 0}#learningBaseModule .shopactivity-arrow{top:auto;bottom:0;width:36px;height:36px;padding:0}}
   </style>
-  <link rel="stylesheet" href="index-fast-profile.css?v=20260903-fast-1">
+  <link rel="stylesheet" href="index-fast-profile.css?v=20260921-admin-news-layout-v1">
   <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="edit-website.css?v=20260924-popup-fix-1">
+  <script defer src="edit-website.js?v=20260924-popup-fix-1"></script>
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -378,8 +342,28 @@
   <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
+  <script>window.LP360_TEMPLATE_SITE="amphoe";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:DISTRICT:mysiteAdminToken";</script>
+  <script src="template-switcher.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
+  <script defer src="template-color.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <link rel="stylesheet" href="hero-content-editor.css?v=20260924-tight-autosize-1">
+  <script defer src="hero-content-editor.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="responsive-nav-services.css?v=20261003-navhero-1">
+  <link rel="stylesheet" href="site-header-responsive-overflow.css?v=20261003-section-sync-2">
+  <link rel="stylesheet" href="popup-admin.css?v=20261004-popup-admin-6">
 </head>
 <body class="website-data-loading">
+<div id="lp360V4Skeleton" role="status" aria-live="polite">
+  <div class="lp360-v4-shell-nav" aria-hidden="true"></div>
+  <div class="lp360-v4-shell-hero" aria-hidden="true"></div>
+  <p id="lp360V4Status">กำลังโหลดข้อมูลล่าสุด...</p>
+  <button id="lp360V4Retry" type="button" hidden>ลองใหม่</button>
+</div>
+
+  
   <div id="adminLoginModal" class="admin-login-modal" hidden>
     <form id="adminLoginForm" class="admin-login-card" autocomplete="on">
       <button id="adminLoginClose" class="admin-login-close" type="button" aria-label="ปิด">&times;</button>
@@ -424,9 +408,9 @@
     <div class="container announcement-inner">
       <a class="brand brand-light" href="#home" aria-label="Book Store home">
         <span class="brand-icon" data-website-brand-icon></span>
-        <span data-website-brand-name>.</span>
+        <span data-website-brand-name>เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง</span>
       </a>
-      <p id="announcementText" hidden></p>
+      <div class="announcement-mobile-center">
       <div class="announcement-admin-actions" aria-label="การเข้าสู่ระบบผู้ดูแล">
         <button id="adminLoginButton" class="admin-access-button" type="button">
           <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
@@ -444,6 +428,10 @@
         <a id="announcementFacebook" class="announcement-social announcement-facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" hidden>
           <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
         </a>
+        <a id="announcementYoutube" class="announcement-social announcement-youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube" hidden>
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+        </a>
+      </div>
       </div>
     </div>
   </div>
@@ -453,7 +441,7 @@
 
     <a class="brand" href="#home" aria-label="หน้าหลัก">
       <span class="brand-icon" data-website-brand-icon></span>
-      <span data-website-brand-name></span>
+      <span data-website-brand-name>เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง</span>
     </a>
 
     <nav class="main-nav" aria-label="เมนูหลัก">
@@ -482,10 +470,7 @@
       </div>
 
       <a href="#learningSourceBox">แหล่งเรียนรู้</a>
-      <a href="#cliproomBox">หลักสูตรออนไลน์</a>
-      <a href="#learningBaseModule">ช้อปกิจกรรม</a>
-
-      <div class="main-nav-dropdown">
+<div class="main-nav-dropdown">
         <button class="main-nav-dropdown-toggle" type="button" aria-expanded="false">
           สกร.ระดับตำบล <span aria-hidden="true">▾</span>
         </button>
@@ -544,10 +529,12 @@
       <div id="editwebsite" class="editwebsite admin-only" aria-label="แก้ไขหน้าเว็บไซต์">
         <button class="editwebsite-btn" type="button" data-editwebsite="text"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>แก้ไขข้อความ</button>
         <button class="editwebsite-btn" type="button" data-editwebsite="image"><i class="fa-solid fa-image" aria-hidden="true"></i>แก้ไขโลโก้ ชื่อ รูปหัวเว็บไซต์</button>
+        <button id="heroContentEditorButton" class="editwebsite-btn admin-only" type="button"><i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i>จัดการข้อความ Header</button>
+        <button id="templateColorButton" class="editwebsite-btn admin-only" type="button" aria-haspopup="dialog" aria-controls="templateColorDialog"><i class="fa-solid fa-palette" aria-hidden="true"></i>ธีมสี</button>
       </div>
       <div class="container hero-content">
         <div id="heroKickerText" class="eyebrow" hidden></div>
-        <h1 id="heroTitleText" hidden></h1>
+        <h1 id="heroTitleText">เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง</h1>
         <p id="heroDescriptionText" hidden></p>
 
       </div>
@@ -616,7 +603,7 @@
         <div id="newsSlider" class="news-slider">
           <button id="manageNewsButton" class="editwebsite-btn news-manager-trigger admin-only" type="button"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>จัดการข่าวสาร</button>
           <div id="newsSlides" class="news-slides">
-            <div class="news-loading">กำลังโหลดข่าวสาร...</div>
+            <div class="news-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดข่าวสาร...</div>
           </div>
           <button id="newsPrev" class="news-arrow news-prev" type="button" aria-label="ข่าวก่อนหน้า">‹</button>
           <button id="newsNext" class="news-arrow news-next" type="button" aria-label="ข่าวถัดไป">›</button>
@@ -638,7 +625,7 @@
 
           <section id="studentBox" class="student-box menu-shortcuts" aria-label="เมนูลัด">
             <div id="settingMenuGrid" class="setting-menu-grid" aria-live="polite">
-              <div class="setting-menu-loading">กำลังโหลดเมนู...</div>
+              <div class="setting-menu-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดเมนู...</div>
             </div>
           </section>
         </div>
@@ -649,7 +636,7 @@
 </section>
 
 <!-- บริการนักศึกษา: อยู่หลัง news-info-row และก่อนรายการ User -->
-<section id="studentServicesBox" class="student-services-section" aria-labelledby="studentServicesTitle" data-admin-section="1">
+<section id="studentServicesBox" data-nav-label="บริการนักศึกษา" class="student-services-section" aria-labelledby="studentServicesTitle" data-admin-section="1">
   <div class="container">
     <div class="student-services-box">
       <h2 id="studentServicesTitle">บริการนักศึกษา</h2>
@@ -659,24 +646,26 @@
           <div class="student-services-login-card" aria-label="เข้าสู่ระบบช่วยเหลือผู้เรียน">
             <div class="student-services-login-visual">
               <img
-                id="studentServicesBanner"
+                id="studentServicesLoginPhoto"
                 class="student-services-login-banner"
-                loading="lazy" decoding="async" fetchpriority="low"
-                alt="ภาพระบบช่วยเหลือผู้เรียน"
-                hidden>
+                style="visibility:hidden"
+                loading="lazy"
+                decoding="async"
+                alt="ภาพระบบช่วยเหลือผู้เรียน">
             </div>
 
             <div class="student-services-login-body">
-              <div id="studentServicesLogoWrap" class="student-services-login-logo-wrap" hidden>
+              <div class="student-services-login-logo-wrap">
                 <img
-                  id="studentServicesLogo"
+                  id="studentServicesLoginLogo"
                   class="student-services-login-logo"
-                  loading="lazy" decoding="async"
-                  alt="โลโก้ระบบช่วยเหลือผู้เรียน">
+                  alt="โลโก้หน่วยงาน">
               </div>
 
-              <h3 id="studentServicesSystemName" class="student-services-login-title">ระบบช่วยเหลือผู้เรียน</h3>
-              <p id="studentServicesOrganization" class="student-services-login-organization"></p>
+              <div class="student-services-login-brand">
+                <div id="studentServicesLoginTitle" class="student-services-login-title">ระบบช่วยเหลือผู้เรียน</div>
+                <div id="studentServicesLoginSubtitle" class="student-services-login-subtitle"></div>
+              </div>
 
               <form id="studentServicesLoginForm" class="student-services-login">
                 <label for="studentServicesId">รหัสประจำตัวนักศึกษา</label>
@@ -685,11 +674,20 @@
                   name="studentId"
                   type="text"
                   inputmode="numeric"
+                  maxlength="10"
                   autocomplete="off"
                   aria-label="รหัสประจำตัวนักศึกษา">
                 <button id="studentServicesLoginBtn" type="submit">LOGIN</button>
               </form>
+
             </div>
+          </div>
+        </div>
+
+        <div class="student-service-top3-banner" role="group" aria-label="Top 3 Leading Scorers">
+          <div class="student-service-top3-title">TOP 3 LEADING SCORERS</div>
+          <div class="student-service-top3-subtitle">
+            3 อันดับผู้ทำคะแนนสอบและส่งใบงานสูงสุด ของ <span id="studentServiceTop3Organization">...</span>
           </div>
         </div>
 
@@ -699,7 +697,6 @@
             <strong>แบบทดสอบ</strong>
             <span>แบบทดสอบยกระดับผลสัมฤทธิ์</span>
           </div>
-          <p class="student-service-ranking-title">3 ลำดับ ทำแบบทดสอบสูงสุด</p>
           <div class="student-service-board">
             <div class="student-service-tabs" role="tablist" aria-label="เลือกระดับชั้นของรายงานแบบทดสอบ">
               <button class="is-active" type="button" role="tab" aria-selected="true" data-level="ประถม">ประถม</button>
@@ -719,7 +716,6 @@
             <strong>ห้องเรียน</strong>
             <span>เรียนรู้เนื้อหาวิชาด้วยสื่อและใบงาน</span>
           </div>
-          <p class="student-service-ranking-title">3 ลำดับ ส่งใบงานสูงสุด</p>
           <div class="student-service-board">
             <div class="student-service-tabs" role="tablist" aria-label="เลือกระดับชั้นของรายงานใบงาน">
               <button class="is-active" type="button" role="tab" aria-selected="true" data-level="ประถม">ประถม</button>
@@ -737,6 +733,10 @@
   </div>
 </section>
 
+
+<!-- อ่านหนังสือสะสมเวลา: ดึงรายการหนังสือจาก Web App ที่ DATABSE_MAIN_ID > Sheet!D26 -->
+
+
 <!-- รายการ User: แสดงเป็นสไลด์ก่อนแหล่งเรียนรู้ -->
 <section id="userBox" class="user-box-section" aria-label="รายการผู้ใช้งาน" data-admin-section="2">
   <div class="container">
@@ -752,7 +752,7 @@
 
     <div id="userBoxSlider" class="user-box-slider">
       <div id="userBoxTrack" class="user-box-track">
-        <div class="user-box-loading">กำลังโหลดรายการ User...</div>
+        <div class="user-box-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดรายการ User...</div>
       </div>
       <button id="userBoxPrev" class="user-box-arrow user-box-prev" type="button" aria-label="รายการก่อนหน้า">‹</button>
       <button id="userBoxNext" class="user-box-arrow user-box-next" type="button" aria-label="รายการถัดไป">›</button>
@@ -789,9 +789,7 @@
 
     <div class="lsb-box">
       <div id="lsbAreaGrid" class="lsb-area-grid">
-        <div class="lsb-loading">
-          กำลังโหลดแหล่งเรียนรู้...
-        </div>
+        <div class="lsb-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดแหล่งเรียนรู้...</div>
       </div>
 
       <div id="lsbShowAllWrap" class="lsb-show-all-wrap" hidden>
@@ -828,9 +826,7 @@
 
 </div>
 
-    <div id="activityBoxStatus" class="activity-box-status">
-      กำลังโหลดกิจกรรม...
-    </div>
+    <div id="activityBoxStatus" class="activity-box-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดกิจกรรม...</div>
 
     <div id="activityBoxGrid" class="activity-box-grid"></div>
   </div>
@@ -852,15 +848,44 @@
       </a>
     </div>
 
-    <div id="fbpostBoxStatus" class="fbpost-box-status">
-      กำลังโหลดโพสต์ Facebook...
-    </div>
+    <div id="fbpostBoxStatus" class="fbpost-box-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดโพสต์ Facebook...</div>
 
     <div id="fbpostBoxGrid" class="fbpost-box-grid"></div>
   </div>
 </section>
 
-<section id="cliproomBox" class="cliproom-section" aria-labelledby="cliproomTitle" data-admin-section="6">
+<section id="readBookTimeBox" data-online-service-label="อ่านหนังสือสะสมเวลา" class="readbook-section" aria-labelledby="readBookTimeTitle" data-admin-section="6">
+  <div class="container">
+    <div class="readbook-admin-actions admin-only" aria-label="จัดการหนังสือสะสมเวลา">
+      <a class="editwebsite-btn learning-admin-button admin-only" href="addreadbook.html" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+        <span>จัดการหนังสือ</span>
+      </a>
+    </div>
+
+    <div class="readbook-heading">
+      <div>
+        <div class="activity-box-kicker">★ อ่านหนังสือสะสมเวลา</div>
+        <h2 id="readBookTimeTitle">อ่านหนังสือสะสมเวลา</h2>
+        <p>เลือกหนังสือที่สนใจ อ่านสะสมเวลา ทำแบบทดสอบ และรับเกียรติบัตรเมื่อผ่านเกณฑ์</p>
+      </div>
+      <a class="cliproom-open-all readbook-open-all" href="readbook.html" target="_blank" rel="noopener noreferrer">ร่วมกิจกรรม</a>
+    </div>
+
+    <div class="readbook-slider">
+      <button id="readBookPrev" class="readbook-arrow readbook-prev" type="button" aria-label="หนังสือก่อนหน้า">‹</button>
+      <div class="readbook-viewport">
+        <div id="readBookTrack" class="readbook-track">
+          <div class="readbook-loading"><span class="readbook-spinner" aria-hidden="true"></span><span>กำลังโหลดหนังสือสะสมเวลา...</span></div>
+        </div>
+      </div>
+      <button id="readBookNext" class="readbook-arrow readbook-next" type="button" aria-label="หนังสือถัดไป">›</button>
+      <div id="readBookDots" class="readbook-dots" aria-label="หน้ารายการหนังสือ"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cliproomBox" data-online-service-label="หลักสูตรออนไลน์" class="cliproom-section" aria-labelledby="cliproomTitle" data-admin-section="7">
   <div class="container">
     <div class="cliproom-admin-actions admin-only" aria-label="จัดการหลักสูตรอบรมออนไลน์">
       <a class="cliproom-admin-course-button" href="admincliproom.html" target="_blank" rel="noopener noreferrer">
@@ -894,7 +919,7 @@
   </div>
 </section>
 
-<section id="learningBaseModule" class="shopactivity-preview" aria-labelledby="shopActivityTitle" data-admin-section="7">
+<section id="learningBaseModule" data-online-service-label="ช้อปกิจกรรม" class="shopactivity-preview" aria-labelledby="shopActivityTitle" data-admin-section="8">
   <div class="container">
     <div class="shopactivity-admin-actions admin-only" aria-label="จัดการกิจกรรม">
       <a class="shopactivity-admin-edit-button" href="addactivity.html" target="_blank" rel="noopener noreferrer">
@@ -942,7 +967,7 @@
       </button>
     </div>
     <div id="buttonSectionGrid" class="button-section-grid">
-      <div class="button-section-loading">กำลังโหลดรายการปุ่ม...</div>
+      <div class="button-section-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดรายการปุ่ม...</div>
     </div>
   </div>
 </section>
@@ -952,7 +977,7 @@
   <footer id="contact" class="footer">
     <div class="container footer-inner">
       <div>
-        <a class="brand brand-light" href="#home"><span class="brand-icon" data-website-brand-icon>B</span><span data-website-brand-name>.</span></a>
+        <a class="brand brand-light" href="#home"><span class="brand-icon" data-website-brand-icon>B</span><span data-website-brand-name>เว็บไซต์ สกร.ระดับอำเภอเชียงกลาง</span></a>
         <p id="footerOrganization" class="footer-organization" hidden></p>
         <p id="footerDescription" hidden></p>
       </div>
@@ -972,8 +997,9 @@
     <div class="copyright">© 2026 Mintana. All rights reserved.</div>
   </footer>
 
-<script defer src="button-section.js?v=20260904-buttonsection-preview-active-3"></script>
-<script defer src="index-fast.js?v=20260917-hero-title-image-v2"></script>
+<script defer src="button-section.js?v=20261229-chiangklang-fast-v5.1"></script>
+<script defer src="index-fast.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
 
 <!-- Student Modal -->
 <div id="studentModal" class="learning-modal">
@@ -1256,101 +1282,27 @@
 
   
 
-<!-- เมนูด้านล่างสำหรับสมาร์ทโฟนและแท็บเล็ต -->
+<!-- เมนูด้านล่างสำหรับสมาร์ทโฟนและแท็บเล็ต: สร้างจากเมนูหลักด้านบนอัตโนมัติ -->
 <nav id="mobileBottomNav"
      class="mobile-bottom-nav"
-     aria-label="เมนูด้านล่าง">
+     aria-label="เมนูหลักสำหรับสมาร์ทโฟนและแท็บเล็ต">
 
-  <a href="#home" class="mobile-bottom-link active">
-    <i class="fa fa-home" aria-hidden="true"></i>
-    <span>Home</span>
-  </a>
+  <button id="mobileBottomMore" type="button" class="mobile-bottom-link mobile-bottom-more" aria-expanded="false" hidden>
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    <span>เมนู</span>
+  </button>
 
-  <a href="#newsSlider" class="mobile-bottom-link">
-    <i class="fa fa-newspaper-o" aria-hidden="true"></i>
-    <span>ข่าวสาร</span>
-  </a>
-
-  <a href="#learningSourceBox" class="mobile-bottom-link">
-    <i class="fa fa-map-marker" aria-hidden="true"></i>
-    <span>แหล่งเรียนรู้</span>
-  </a>
-
-  <a href="#cliproomBox" class="mobile-bottom-link">
-    <i class="fa fa-play-circle" aria-hidden="true"></i>
-    <span>หลักสูตร</span>
-  </a>
-
-<a href="shopactivity.html" class="mobile-bottom-link" target="_blank" rel="noopener">
-    <i class="fa fa-calendar-check-o" aria-hidden="true"></i>
-    <span>กิจกรรม</span>
-  </a>
-
+  <div id="mobileBottomPanel" class="mobile-bottom-panel" hidden>
+    <div class="mobile-bottom-panel-head">
+      <strong id="mobileBottomPanelTitle">เมนู</strong>
+      <button id="mobileBottomPanelClose" type="button" aria-label="ปิดเมนู">×</button>
+    </div>
+    <div id="mobileBottomPanelBody" class="mobile-bottom-panel-body"></div>
+  </div>
 </nav>
-  <script>
-document.addEventListener('DOMContentLoaded', function () {
-  const mobileLinks = Array.from(
-    document.querySelectorAll('.mobile-bottom-link')
-  );
-
-  const sectionIds = [
-    'home',
-    'newsSlider',
-    'learningSourceBox',
-    'cliproomBox',
-    'learningBaseModule'
-  ];
-
-  const setActiveMenu = function (targetId) {
-    mobileLinks.forEach(function (link) {
-      const href = link.getAttribute('href');
-      link.classList.toggle(
-        'active',
-        href === '#' + targetId
-      );
-    });
-  };
-
-  mobileLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      const targetId = link
-        .getAttribute('href')
-        .replace('#', '');
-
-      setActiveMenu(targetId);
-    });
-  });
-
-  const observer = new IntersectionObserver(
-    function (entries) {
-      const visibleEntries = entries
-        .filter(function (entry) {
-          return entry.isIntersecting;
-        })
-        .sort(function (a, b) {
-          return b.intersectionRatio - a.intersectionRatio;
-        });
-
-      if (visibleEntries.length) {
-        setActiveMenu(visibleEntries[0].target.id);
-      }
-    },
-    {
-      root: null,
-      rootMargin: '-20% 0px -60% 0px',
-      threshold: [0.01, 0.1, 0.25]
-    }
-  );
-
-  sectionIds.forEach(function (id) {
-    const section = document.getElementById(id);
-
-    if (section) {
-      observer.observe(section);
-    }
-  });
-});
-</script>
+<script defer src="main-nav-services.js?v=20261003-shopactivity-stable-5"></script>
+<script defer src="desktop-nav-overflow.js?v=20261003-overflow-stable-3"></script>
+<script defer src="mobile-bottom-nav.js?v=20261003-overflow-stay-open-7"></script>
   <!-- Popup ประชาสัมพันธ์จากชีต boss -->
   <div id="bossPopup" class="boss-popup" hidden aria-hidden="true">
     <div class="boss-popup-dialog" role="dialog" aria-modal="true" aria-label="ประชาสัมพันธ์">
@@ -1361,6 +1313,68 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
     </div>
   </div>
+  <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 
+  <div id="templateColorDialog" hidden role="presentation">
+    <div class="template-color-panel" role="dialog" aria-modal="true" aria-labelledby="templateColorTitle">
+      <div class="template-color-head"><h2 id="templateColorTitle">เลือกธีมสี</h2><button class="template-color-close" type="button" aria-label="ปิด">×</button></div>
+      <div class="template-color-grid" aria-label="ธีมสี 6 แบบ"></div>
+      <div class="template-color-status" role="status" aria-live="polite"></div>
+      <div class="template-color-actions"><button class="template-color-cancel" type="button">ยกเลิก</button><button class="template-color-save" type="button">บันทึกธีมสี</button></div>
+    </div>
+  </div>
+  <div id="templateSwitcherModal" class="template-switcher-modal" hidden aria-hidden="true">
+    <div class="template-switcher-dialog" role="dialog" aria-modal="false" aria-labelledby="templateSwitcherTitle">
+      <div class="template-switcher-head">
+        <div>
+          <h2 id="templateSwitcherTitle" class="template-switcher-title">เปลี่ยน Template</h2>
+          <p class="template-switcher-sub">ที่บันทึกไว้: <strong id="templateSwitcherCurrent">Template1</strong></p>
+        </div>
+        <button class="template-switcher-close" type="button" aria-label="ปิดโดยไม่บันทึก">×</button>
+      </div>
+      <div class="template-switcher-grid" aria-label="เลือก Template เพื่อดูตัวอย่าง"></div>
+      <div class="template-switcher-status" role="status" aria-live="polite"></div>
+      <div class="template-switcher-actions">
+        <button id="templateSwitcherCancel" class="template-switcher-action template-switcher-cancel" type="button">ยกเลิก</button>
+        <button id="templateSwitcherSave" class="template-switcher-action template-switcher-save" type="button">บันทึก Template</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="heroContentEditorPanel" class="hero-content-editor-panel admin-only" hidden aria-hidden="true">
+    <div class="hero-content-editor-head">
+      <div><h3>จัดการข้อความ Header</h3><p>ลากกล่องข้อความในรูป Hero ได้ทั้งซ้าย-ขวาและขึ้น-ลง</p></div>
+      <button id="heroContentEditorClose" class="hero-content-editor-close" type="button" aria-label="ปิดโดยไม่บันทึก">×</button>
+    </div>
+    <div class="hero-editor-row"><span class="hero-editor-label">TEXT หลัก</span><div class="hero-editor-stepper"><button type="button" data-hero-step="titleSize" data-delta="-2">−</button><output id="heroTitleSizeValue">56px</output><button type="button" data-hero-step="titleSize" data-delta="2">+</button></div></div>
+    <div class="hero-editor-row"><span class="hero-editor-label">ลักษณะ TEXT หลัก</span><div class="hero-editor-font-style" aria-label="ลักษณะอักษร TEXT หลัก"><button type="button" data-hero-title-weight="bold">หนา</button><button type="button" data-hero-title-weight="normal">ปกติ</button><button type="button" data-hero-title-style="italic">เอียง</button><button type="button" data-hero-title-style="normal">ไม่เอียง</button></div></div>
+    <div class="hero-editor-row"><span class="hero-editor-label">TEXT บน</span><div class="hero-editor-stepper"><button type="button" data-hero-step="kickerSize" data-delta="-1">−</button><output id="heroKickerSizeValue">12px</output><button type="button" data-hero-step="kickerSize" data-delta="1">+</button></div></div>
+    <div class="hero-editor-row"><span class="hero-editor-label">TEXT ล่าง</span><div class="hero-editor-stepper"><button type="button" data-hero-step="descriptionSize" data-delta="-1">−</button><output id="heroDescriptionSizeValue">16px</output><button type="button" data-hero-step="descriptionSize" data-delta="1">+</button></div></div>
+    <div class="hero-editor-row"><span class="hero-editor-label">จัดแนวทั้ง 3 ข้อความ</span><div class="hero-editor-align"><button type="button" data-hero-align="left" aria-label="ชิดซ้าย"><i class="fa-solid fa-align-left"></i></button><button type="button" data-hero-align="center" aria-label="ตรงกลาง"><i class="fa-solid fa-align-center"></i></button><button type="button" data-hero-align="right" aria-label="ชิดขวา"><i class="fa-solid fa-align-right"></i></button></div></div>
+    <div class="hero-editor-colors">
+      <label class="hero-editor-color">Text หลัก<input id="heroTitleColor" type="color" value="#ffffff"></label>
+      <label class="hero-editor-color">Text บน<input id="heroKickerColor" type="color" value="#ffffff"></label>
+      <label class="hero-editor-color">TEXT ล่าง<input id="heroDescriptionColor" type="color" value="#ffffff"></label>
+    </div>
+    <div class="hero-editor-overlay-mode">
+      <span class="hero-editor-overlay-mode-title">รูปแบบความเข้ม Overlay</span>
+      <div class="hero-editor-overlay-modes" role="group" aria-label="รูปแบบความเข้ม Overlay">
+        <button type="button" data-hero-overlay-mode="left" title="เข้มด้านซ้ายแล้วค่อย ๆ จางไปทางขวา">ซ้าย→ขวา</button>
+        <button type="button" data-hero-overlay-mode="right" title="เข้มด้านขวาแล้วค่อย ๆ จางไปทางซ้าย">ขวา→ซ้าย</button>
+        <button type="button" data-hero-overlay-mode="uniform" title="ความเข้มเท่ากันตลอดภาพ">เท่ากัน</button>
+      </div>
+    </div>
+    <div class="hero-editor-overlay-control">
+      <label class="hero-editor-overlay-color">Overlay <input id="heroOverlayColor" type="color" value="#051c2c" aria-label="สี Overlay"></label>
+      <label class="hero-editor-overlay-opacity">ความเข้ม <input id="heroOverlayOpacity" type="range" min="0" max="100" step="1" value="72"><output id="heroOverlayOpacityValue">72%</output></label>
+    </div>
+    <div class="hero-editor-row"><span class="hero-editor-label">การมองเห็น</span><button id="heroContentVisibility" class="hero-editor-eye" type="button"><i class="fa-solid fa-eye"></i> แสดง</button></div>
+    <div class="hero-editor-note">การลาก/ปรับขนาด/สีเป็นตัวอย่างทันที แต่จะยังไม่บันทึกจนกด “บันทึก”</div>
+    <div id="heroContentEditorStatus" class="hero-editor-status" role="status" aria-live="polite"></div>
+    <div class="hero-editor-actions"><button id="heroContentEditorCancel" type="button">ยกเลิก</button><button id="heroContentEditorSave" type="button">บันทึก</button></div>
+  </div>
+
+  <script defer src="mobile-hero-fit.js?v=20261003-mobile-fit-1"></script>
+  <script defer src="popup-admin.js?v=popup-admin-7"></script>
 </body>
 </html>

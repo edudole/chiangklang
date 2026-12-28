@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <script src="sites-config.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <script src="site-bootstrap.js?v=20261229-chiangklang-fast-v5.1"></script>
+
   <meta charset="UTF-8">
   <script src="app-config.js?v=20260917-1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +15,11 @@
   <link rel="stylesheet" href="reward.css?v=20260828-2">
   <link rel="stylesheet" href="admin-subpage.css?v=20260826-1">
   <link rel="stylesheet" href="reward-manager.css?v=20260826-1">
+
+  <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-2">
+  <script>window.LP360_TEMPLATE_SITE="amphoe";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:DISTRICT:mysiteAdminToken";</script>
+  <script src="template-switcher.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 </head>
 <body>
   <main class="reward-page">
@@ -38,7 +46,7 @@
 
       <div id="rewardStatus" class="reward-status" role="status">
         <span class="reward-spinner" aria-hidden="true"></span>
-        <span>กำลังโหลดรายการรางวัล...</span>
+        <span>กำลังรวบรวมรายการมาแสดง</span>
       </div>
 
       <section id="rewardGrid" class="reward-grid" aria-live="polite"></section>
@@ -57,7 +65,7 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="reward.js?v=20260826-1"></script>
   <script src="admin-subpage.js?v=20260826-1"></script>
-  <script src="reward-manager.js?v=20260915-content-key-1"></script>
+  <script src="reward-manager.js?v=20260922-action-icons-1"></script>
   <script>
   function backToHome(event) {
     if (event) event.preventDefault();

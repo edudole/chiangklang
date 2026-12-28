@@ -1,0 +1,52 @@
+name: LP360 FAST V5.1 - Publish Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: lp360-pages-deploy
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - name: Restore last safe public snapshots
+        uses: actions/cache@v4
+        with:
+          path: .lp360-snapshots
+          key: lp360-v5-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lp360-v5-snapshot-
+      - name: Build static website and metadata
+        run: |
+          node tools/update-seo.mjs
+          node tools/build-public-home.mjs --check
+          node tools/build-public-home.mjs
+          mkdir -p "$RUNNER_TEMP/lp360-pages"
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='tools/' --exclude='.lp360-snapshots/' --exclude='AppsScript/' --exclude='*.gs' --exclude='*.txt' --exclude='*.md' . "$RUNNER_TEMP/lp360-pages/"
+          touch "$RUNNER_TEMP/lp360-pages/.nojekyll"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/lp360-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy LP360
+        id: deployment
+        uses: actions/deploy-pages@v4

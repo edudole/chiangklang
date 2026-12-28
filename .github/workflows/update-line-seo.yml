@@ -1,0 +1,17 @@
+# Compatibility replacement for the previous auto-commit SEO workflow.
+# FAST V5.1 integrates SEO and Snapshot into a single Pages deployment.
+name: LP360 SEO validation (manual only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/update-seo.mjs
+      - run: node tools/build-public-home.mjs --check

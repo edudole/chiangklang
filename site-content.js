@@ -1,3 +1,5 @@
+/* Wait for /exec in sites-config.js. */
+if (window.APP_CONFIG?.API_URL) {
 (() => {
   'use strict';
 
@@ -5,7 +7,7 @@
     window.APP_CONFIG.EXEC_URL;
   const SEARCH_PAGES = [
     'activity.html', 'best_practice.html', 'classroom.html', 'cliproom.html',
-    'contact.html', 'course.html', 'ex.html', 'innovation.html', 'learning.html',
+    'contact.html', 'course.html', 'plan.html', 'ex.html', 'innovation.html', 'learning.html',
     'media.html', 'profile.html', 'quiz.html', 'reward.html', 'shopactivity.html',
     'team.html', 'user_all.html', 'vision.html'
   ];
@@ -26,6 +28,13 @@
   }
 
   async function loadSiteContent() {
+    const publicHero=window.LP360_PUBLIC_HOME?.about?.hero;
+    if(publicHero){
+      setOptionalText('heroKickerText',publicHero.kicker);
+      setOptionalText('heroTitleText',publicHero.title);
+      setOptionalText('heroDescriptionText',publicHero.description);
+      window.LP360HeroProgress?.titleReady();
+    }
     try {
       let result;
 
@@ -52,7 +61,9 @@
       setOptionalText('footerOrganization', footer.organization);
       setOptionalText('footerAddress', footer.address);
       setOptionalText('footerPhone', footer.phone, 'โทร. ');
+    window.LP360_V4?.mark('text');
     } catch (error) {
+      window.LP360_V4?.fail('โหลดข้อความล่าสุดไม่สำเร็จ');
       console.error('loadSiteContent error:', error);
     }
   }
@@ -143,3 +154,5 @@
     document.getElementById('siteSearchForm')?.addEventListener('submit', searchWebsite);
   });
 })();
+
+}

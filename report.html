@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <script src="sites-config.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <script src="site-bootstrap.js?v=20261229-chiangklang-fast-v5.1"></script>
+
   <meta charset="UTF-8">
   <script src="app-config.js?v=20260917-1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +15,11 @@
 <link rel="stylesheet" href="report.css?v=20260904-report-1">
   <link rel="stylesheet" href="admin-subpage.css?v=20260826-1">
   <link rel="stylesheet" href="report-manager.css?v=20260904-report-tall-2">
+
+  <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-2">
+  <script>window.LP360_TEMPLATE_SITE="amphoe";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:DISTRICT:mysiteAdminToken";</script>
+  <script src="template-switcher.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 </head>
 <body>
   <main class="report-page">
@@ -33,7 +41,7 @@
           <input id="reportSearch" class="report-search" type="search" placeholder="ค้นหาเรื่อง ผู้รายงาน หรือประเภทงาน..." autocomplete="off">
         </div>
         <div id="reportStatus" class="report-status" role="status">
-          <span class="report-spinner" aria-hidden="true"></span><span>กำลังโหลดรายงาน...</span>
+          <span class="report-spinner" aria-hidden="true"></span><span>กำลังรวบรวมรายการมาแสดง</span>
         </div>
         <div class="report-table-wrap">
           <table class="report-table" aria-label="ตารางรายงานผลการปฏิบัติการ">
@@ -46,9 +54,9 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="report.js?v=20260915-content-key-1"></script>
+  <script src="report.js?v=20261229-chiangklang-fast-v5.1"></script>
   <script src="admin-subpage.js?v=20260826-1"></script>
-  <script src="report-manager.js?v=20260915-content-key-1"></script>
+  <script src="report-manager.js?v=20261229-chiangklang-fast-v5.1"></script>
   <script>
     function backToHome(event){
       if(event) event.preventDefault();

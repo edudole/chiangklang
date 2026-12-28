@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <script src="sites-config.js?v=20261229-chiangklang-fast-v5.1"></script>
+  <script src="site-bootstrap.js?v=20261229-chiangklang-fast-v5.1"></script>
+
   <title>ระบบติดตามการใช้งาน</title>
   <base target="_top">
 
@@ -23,12 +26,16 @@
 
   <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/a503e5_64e4b08cccae430fa8a2724b8c077094~mv2.png">
   <link rel="shortcut icon" type="image/png" href="https://static.wixstatic.com/media/a503e5_64e4b08cccae430fa8a2724b8c077094~mv2.png">
+
+  <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-2">
+  <script>window.LP360_TEMPLATE_SITE="amphoe";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:DISTRICT:mysiteAdminToken";</script>
+  <script src="template-switcher.js?v=20261229-chiangklang-fast-v5.1"></script>
 </head>
 
 <body>
   <div align="center">
     <iframe 
-      src="https://script.google.com/macros/s/AKfycbyUC2G7EQdD90MdkWqMhu96_P-tu_g6h-XzdTPfZ1T4B8UYIuHH5s9NAhVUSuMiE55q/exec?mode=dbadmin"
+      data-lp360-aux-exec="BACKOFFICE_EXEC_URL" data-lp360-mode="dbadmin" hidden
       style="
         position: fixed;
         top: 0;
@@ -45,5 +52,6 @@
       ">
     </iframe>
   </div>
+  <script src="aux-iframe.js?v=20261229-chiangklang-fast-v5.1"></script>
 </body>
 </html>
