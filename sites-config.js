@@ -211,7 +211,7 @@
       SITE_TYPE: "LIBRARY",
       SEO_TITLE: "ห้องสมุดประชาชนอำเภอเชียงกลาง",
       SEO_DESCRIPTION: "ห้องสมุดประชาชนอำเภอเชียงกลาง",
-      MAIN_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbz1u9UJ2r0qQW3Db8uCL7YQLZbOF-ohLdMuN2P1jjSnhoFYx1A3ETAWMytR43A88EZw/exec",
       STUDENT_PROFILE_EXEC_URL: "",
       CACHE_PREFIX: "LP360:LIBRARY:CHIANGKLANG-LIBRARY:",
     }),
